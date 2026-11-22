@@ -1,7 +1,6 @@
 
 
 
- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +14,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Montserrat,sans-serif;background:var(--ivory);color:var(--black)}
-button,input{font:inherit}
+button,input,textarea{font:inherit}
 button,a{cursor:pointer}
 a{text-decoration:none;color:inherit}
 .announcement{text-align:center;background:var(--black);color:var(--gold);padding:10px;font-size:10px;letter-spacing:2px}
@@ -24,28 +23,27 @@ header{position:sticky;top:0;z-index:10;background:white;padding:15px 5%;display
 .logo span,.gold{color:var(--gold)}
 nav{display:flex;gap:22px;font-size:10px;letter-spacing:1px}
 .cart-button{background:var(--black);color:var(--gold);border:0;padding:12px}
-.hero{min-height:480px;padding:9%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#000c,#0002),url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1400') center/cover}
+.hero{min-height:450px;padding:9%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#000c,#0002),url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1400') center/cover}
 .hero-content{max-width:550px}
 .eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}
 h1{font:clamp(42px,7vw,68px) 'Playfair Display';margin:20px 0}
 .hero p{font-size:13px;line-height:1.9;margin-bottom:25px}
 .btn{display:inline-block;background:var(--gold);padding:14px 22px;border:0;font-size:10px;letter-spacing:1px}
-section{padding:65px 6%}
+section{padding:60px 6%}
 .heading{text-align:center;margin-bottom:32px}
 .heading small{color:#a88750;letter-spacing:3px;font-size:10px}
 h2{font:38px 'Playfair Display';margin:12px 0}
 .heading p{font-size:12px;color:#777;line-height:1.8}
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.category{height:240px;border:0;position:relative;overflow:hidden;background:#222;color:white;text-align:left}
-.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.category:hover img{transform:scale(1.06)}
+.category{height:220px;border:0;position:relative;overflow:hidden;background:#222;color:white;text-align:left}
+.category img{width:100%;height:100%;object-fit:cover}
 .category:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#000a)}
 .category div{position:absolute;bottom:18px;left:17px;z-index:1}
 .category h3{font:25px 'Playfair Display'}
 .category p{font-size:10px;margin-top:5px}
 .collection{background:#eee9df}
 .tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-#searchInput{flex:1;min-width:180px;padding:14px;border:1px solid #d5cdbf;background:white;outline:none}
+#searchInput{flex:1;min-width:180px;padding:14px;border:1px solid #d5cdbf;background:white}
 .filters{display:flex;gap:7px;flex-wrap:wrap}
 .filter{padding:11px 13px;border:1px solid #cfc5b4;background:transparent;font-size:10px}
 .filter.active{background:var(--black);color:var(--gold)}
@@ -86,20 +84,37 @@ footer p,footer a{display:block;color:#aaa;font-size:11px;line-height:2}
 .cart-row button{border:0;padding:5px 9px;margin-left:4px}
 .cart-total{display:flex;justify-content:space-between;border-top:1px solid #ddd;padding-top:18px;font-weight:600}
 .cart-note{font-size:10px;color:#777;margin-top:12px;line-height:1.7}
+.checkout-btn{width:100%;padding:15px;background:var(--black);color:var(--gold);border:0;margin-top:15px;letter-spacing:1px}
+.checkout-page{display:none;min-height:80vh;padding:45px 6%}
+.checkout-page.show{display:block}
+.checkout-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:25px;max-width:1000px;margin:25px auto}
+.checkout-card{background:white;padding:25px}
+.checkout-card h3{font:25px 'Playfair Display';margin-bottom:20px}
+.checkout-card label{display:block;font-size:11px;margin:14px 0 6px}
+.checkout-card input,.checkout-card textarea{width:100%;padding:13px;border:1px solid #ddd;background:#fff}
+.checkout-card textarea{min-height:90px;resize:vertical}
+.checkout-summary-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee;font-size:12px}
+.checkout-total{font-weight:600;font-size:16px;margin-top:18px;display:flex;justify-content:space-between}
+.checkout-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.back-btn{padding:14px 18px;border:1px solid #aaa;background:white}
+.place-btn{flex:1;padding:14px;background:var(--black);color:var(--gold);border:0}
+.checkout-message{font-size:12px;color:#9b2929;margin-top:12px;line-height:1.6}
 @media(max-width:800px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:550px){
- header{padding:12px 4%}
- .logo{font-size:29px}
+ header{padding:12px 4%}.logo{font-size:29px}
  nav{width:100%;justify-content:space-between;gap:5px;order:3}
  nav a{font-size:9px}
- .hero{min-height:420px;padding:8% 6%}
- section{padding:50px 5%}
+ .hero{min-height:400px;padding:8% 6%}
+ section{padding:45px 5%}
  .products{grid-template-columns:1fr}
  .product-image{height:290px}
- .category{height:195px}
+ .category{height:185px}
  h2{font-size:32px}
  .footer-grid{grid-template-columns:1fr 1fr}
  .footer-grid>div:first-child{grid-column:1/-1}
+ .checkout-grid{grid-template-columns:1fr}
+ .checkout-page{padding:30px 5%}
+ .checkout-card{padding:18px}
 }
 </style>
 </head>
@@ -108,16 +123,17 @@ footer p,footer a{display:block;color:#aaa;font-size:11px;line-height:2}
 <div class="announcement">WELCOME TO LUxy — THE ART OF EVERYDAY LUXURY</div>
 
 <header>
-<a class="logo" href="#home">LU<span>xy</span></a>
+<a class="logo" href="#home" onclick="showStore()">LU<span>xy</span></a>
 <nav>
-<a href="#home">HOME</a>
-<a href="#categories">SHOP</a>
-<a href="#collection">COLLECTION</a>
-<a href="#about">ABOUT</a>
+<a href="#home" onclick="showStore()">HOME</a>
+<a href="#categories" onclick="showStore()">SHOP</a>
+<a href="#collection" onclick="showStore()">COLLECTION</a>
+<a href="#about" onclick="showStore()">ABOUT</a>
 </nav>
 <button class="cart-button" id="openCart">BAG (<span id="cartCount">0</span>)</button>
 </header>
 
+<main id="storeContent">
 <section class="hero" id="home">
 <div class="hero-content">
 <div class="eyebrow">THE ART OF EVERYDAY LUXURY</div>
@@ -134,22 +150,10 @@ footer p,footer a{display:block;color:#aaa;font-size:11px;line-height:2}
 <p>Discover essentials for your lifestyle.</p>
 </div>
 <div class="categories">
-<button class="category" data-category="Fashion">
-<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Fashion">
-<div><h3>Fashion</h3><p>Style that speaks</p></div>
-</button>
-<button class="category" data-category="Beauty">
-<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Beauty">
-<div><h3>Beauty</h3><p>Your daily essentials</p></div>
-</button>
-<button class="category" data-category="Grocery">
-<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600" alt="Grocery">
-<div><h3>Grocery</h3><p>Freshness for life</p></div>
-</button>
-<button class="category" data-category="Electronics">
-<img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600" alt="Electronics">
-<div><h3>Electronics</h3><p>Modern living</p></div>
-</button>
+<button class="category" data-category="Fashion"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Fashion"><div><h3>Fashion</h3><p>Style that speaks</p></div></button>
+<button class="category" data-category="Beauty"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Beauty"><div><h3>Beauty</h3><p>Your daily essentials</p></div></button>
+<button class="category" data-category="Grocery"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600" alt="Grocery"><div><h3>Grocery</h3><p>Freshness for life</p></div></button>
+<button class="category" data-category="Electronics"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600" alt="Electronics"><div><h3>Electronics</h3><p>Modern living</p></div></button>
 </div>
 </section>
 
@@ -159,7 +163,6 @@ footer p,footer a{display:block;color:#aaa;font-size:11px;line-height:2}
 <h2>The LUxy <span class="gold">Collection</span></h2>
 <p>Products loaded directly from the LUxy database.</p>
 </div>
-
 <div class="tools">
 <input id="searchInput" type="search" placeholder="Search products...">
 <div class="filters">
@@ -170,11 +173,8 @@ footer p,footer a{display:block;color:#aaa;font-size:11px;line-height:2}
 <button class="filter" data-filter="Electronics">ELECTRONICS</button>
 </div>
 </div>
-
 <div id="dbStatus" class="status">Connecting to LUxy database...</div>
-<div id="products" class="products">
-<div class="empty">Loading products...</div>
-</div>
+<div id="products" class="products"><div class="empty">Loading products...</div></div>
 </section>
 
 <section class="promo">
@@ -189,17 +189,53 @@ footer p,footer a{display:block;color:#aaa;font-size:11px;line-height:2}
 <h2>Everyday Luxury, <span class="gold">Thoughtfully Selected.</span></h2>
 <p>LUxy brings fashion, beauty, grocery and electronics together in one place. Our goal is to make discovering everyday essentials simple and enjoyable.</p>
 </section>
+</main>
+
+<section class="checkout-page" id="checkoutPage">
+<div class="heading">
+<small>LUxy SECURE ORDER</small>
+<h2>Customer <span class="gold">Checkout</span></h2>
+<p>Enter your delivery details and review your bag.</p>
+</div>
+<div class="checkout-grid">
+<div class="checkout-card">
+<h3>Delivery Information</h3>
+<form id="checkoutForm">
+<label for="customerName">Full Name</label>
+<input id="customerName" name="customerName" required maxlength="100" placeholder="Enter your full name">
+<label for="customerPhone">Phone Number</label>
+<input id="customerPhone" name="customerPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+<label for="customerEmail">Email Address</label>
+<input id="customerEmail" name="customerEmail" type="email" required placeholder="Enter your email">
+<label for="shippingAddress">Full Delivery Address</label>
+<textarea id="shippingAddress" name="shippingAddress" required maxlength="500" placeholder="House no., village, street, landmark"></textarea>
+<label for="customerCity">City / Village</label>
+<input id="customerCity" name="customerCity" required placeholder="City or village">
+<label for="customerState">State</label>
+<input id="customerState" name="customerState" required placeholder="State">
+<label for="customerPincode">PIN Code</label>
+<input id="customerPincode" name="customerPincode" required pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN code">
+<div class="checkout-actions">
+<button type="button" class="back-btn" id="backToBag">BACK TO BAG</button>
+<button type="submit" class="place-btn">CONTINUE</button>
+</div>
+<p id="checkoutMessage" class="checkout-message" role="status"></p>
+</form>
+</div>
+<div class="checkout-card">
+<h3>Order Summary</h3>
+<div id="checkoutItems"></div>
+<div class="checkout-total"><span>Total</span><span id="checkoutTotal">₹0</span></div>
+<p class="cart-note">Your order details will be reviewed before order placement. No payment is taken on this screen.</p>
+</div>
+</div>
+</section>
 
 <footer>
 <div class="footer-grid">
 <div><h3>LU<span class="gold">xy</span></h3><p>Discover fashion, beauty and lifestyle essentials. Experience everyday luxury with LUxy.</p></div>
 <div><h4>EXPLORE</h4><a href="#home">Home</a><a href="#categories">Categories</a><a href="#collection">Collections</a></div>
-<div><h4>CATEGORIES</h4>
-<a href="#collection" data-footer-category="Fashion">Fashion</a>
-<a href="#collection" data-footer-category="Beauty">Beauty</a>
-<a href="#collection" data-footer-category="Grocery">Grocery</a>
-<a href="#collection" data-footer-category="Electronics">Electronics</a>
-</div>
+<div><h4>CATEGORIES</h4><a href="#collection" data-footer-category="Fashion">Fashion</a><a href="#collection" data-footer-category="Beauty">Beauty</a><a href="#collection" data-footer-category="Grocery">Grocery</a><a href="#collection" data-footer-category="Electronics">Electronics</a></div>
 </div>
 <div class="copyright">© <span id="year"></span> LUxy. All rights reserved.</div>
 </footer>
@@ -208,17 +244,16 @@ footer p,footer a{display:block;color:#aaa;font-size:11px;line-height:2}
 <div class="cart-head"><h2>Your Bag</h2><button class="close" id="closeCart">CLOSE</button></div>
 <div class="cart-items" id="cartItems">Your bag is empty.</div>
 <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
-<p class="cart-note">Shopping bag preview only. Online checkout and payment are not connected yet.</p>
+<button class="checkout-btn" id="goCheckout">PROCEED TO CHECKOUT</button>
+<p class="cart-note">Review your items before continuing.</p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 
-/* LUxy Supabase connection */
 const SUPABASE_URL = "https://gnbwmqxhahtwujplqzoc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_eagohtv5xeViT-ARla4kUQ_CWkGp3iD";
-
 const TABLE_NAME = "Product";
 const $ = id => document.getElementById(id);
 
@@ -229,89 +264,53 @@ let activeCategory = "All";
 
 $("year").textContent = new Date().getFullYear();
 
-function setStatus(message, type="") {
- $("dbStatus").textContent = message;
- $("dbStatus").className = "status " + type;
+function setStatus(message,type=""){
+ $("dbStatus").textContent=message;
+ $("dbStatus").className="status "+type;
 }
-
-function element(tag, className="", text="") {
- const node = document.createElement(tag);
- if(className) node.className = className;
- node.textContent = text;
+function element(tag,className="",text=""){
+ const node=document.createElement(tag);
+ if(className) node.className=className;
+ node.textContent=text;
  return node;
 }
-
-function price(value) {
- const number = Number(value);
- return Number.isFinite(number)
-  ? "₹" + number.toLocaleString("en-IN")
-  : "Price unavailable";
+function price(value){
+ const number=Number(value);
+ return Number.isFinite(number)?"₹"+number.toLocaleString("en-IN"):"Price unavailable";
 }
 
-function renderProducts() {
- const search = $("searchInput").value.trim().toLowerCase();
-
- const filtered = allProducts.filter(p => {
-  const categoryOK = activeCategory === "All" ||
-   String(p.category || "").toLowerCase() === activeCategory.toLowerCase();
-
-  const searchable = [
-   p.product_name,
-   p.category,
-   p.description
-  ].join(" ").toLowerCase();
-
-  return categoryOK && searchable.includes(search);
+function renderProducts(){
+ const search=$("searchInput").value.trim().toLowerCase();
+ const filtered=allProducts.filter(p=>{
+  const categoryOK=activeCategory==="All"||String(p.category||"").toLowerCase()===activeCategory.toLowerCase();
+  const searchable=[p.product_name,p.category,p.description].join(" ").toLowerCase();
+  return categoryOK&&searchable.includes(search);
  });
-
  $("products").replaceChildren();
-
- if(!filtered.length) {
-  $("products").appendChild(element(
-   "div","empty",
-   allProducts.length ? "No matching products found." : "No products are available in the database yet."
-  ));
+ if(!filtered.length){
+  $("products").appendChild(element("div","empty",allProducts.length?"No matching products found.":"No products are available in the database yet."));
   return;
  }
-
- filtered.forEach(p => {
-  const card = element("article","product");
-  const imageBox = element("div","product-image");
-  const img = document.createElement("img");
-
-  img.src = p.image_url || "https://placehold.co/800x800/f0ece4/777?text=LUxy";
-  img.alt = p.product_name || "LUxy product";
-  img.loading = "lazy";
-  img.onerror = function() {
-   this.onerror = null;
-   this.src = "https://placehold.co/800x800/f0ece4/777?text=Image+Unavailable";
-  };
-
+ filtered.forEach(p=>{
+  const card=element("article","product");
+  const imageBox=element("div","product-image");
+  const img=document.createElement("img");
+  img.src=p.image_url||"https://placehold.co/800x800/f0ece4/777?text=LUxy";
+  img.alt=p.product_name||"LUxy product";
+  img.loading="lazy";
+  img.onerror=function(){this.onerror=null;this.src="https://placehold.co/800x800/f0ece4/777?text=Image+Unavailable";};
   imageBox.appendChild(img);
-
-  const stock = Number(p.stock ?? 0);
-  imageBox.appendChild(element("span","stock",
-   stock > 0 ? stock + " AVAILABLE" : "OUT OF STOCK"
-  ));
-
-  const info = element("div","product-info");
-  info.appendChild(element("div","product-category",
-   String(p.category || "LUxy").toUpperCase()
-  ));
-  info.appendChild(element("h3","",p.product_name || "Untitled Product"));
-  info.appendChild(element("p","description",
-   p.description || "Discover this product at LUxy."
-  ));
-
-  const bottom = element("div","product-bottom");
+  const stock=Number(p.stock??0);
+  imageBox.appendChild(element("span","stock",stock>0?stock+" AVAILABLE":"OUT OF STOCK"));
+  const info=element("div","product-info");
+  info.appendChild(element("div","product-category",String(p.category||"LUxy").toUpperCase()));
+  info.appendChild(element("h3","",p.product_name||"Untitled Product"));
+  info.appendChild(element("p","description",p.description||"Discover this product at LUxy."));
+  const bottom=element("div","product-bottom");
   bottom.appendChild(element("span","price",price(p.price)));
-
-  const add = element("button","add",
-   stock > 0 ? "ADD TO BAG" : "OUT OF STOCK"
-  );
-  add.disabled = stock <= 0;
-  add.addEventListener("click",() => addToCart(p));
-
+  const add=element("button","add",stock>0?"ADD TO BAG":"OUT OF STOCK");
+  add.disabled=stock<=0;
+  add.addEventListener("click",()=>addToCart(p));
   bottom.appendChild(add);
   info.appendChild(bottom);
   card.append(imageBox,info);
@@ -319,144 +318,145 @@ function renderProducts() {
  });
 }
 
-function selectCategory(category) {
- activeCategory = category;
- document.querySelectorAll("[data-filter]").forEach(button => {
-  button.classList.toggle("active",button.dataset.filter === category);
- });
+function selectCategory(category){
+ activeCategory=category;
+ document.querySelectorAll("[data-filter]").forEach(button=>button.classList.toggle("active",button.dataset.filter===category));
  renderProducts();
 }
 
-async function loadProducts() {
- try {
-  if(!window.supabase) {
-   throw new Error("Supabase library did not load. Check your internet connection.");
-  }
-
-  client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+async function loadProducts(){
+ try{
+  if(!window.supabase) throw new Error("Supabase library did not load. Check your internet connection.");
+  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   setStatus("Connected. Loading products...");
-
-  /* Fetch all columns; avoids guessing optional column names */
-  const {data,error} = await client
-   .from(TABLE_NAME)
-   .select("*")
-   .order("id",{ascending:false});
-
+  const {data,error}=await client.from(TABLE_NAME).select("*").order("id",{ascending:false});
   if(error) throw error;
-
-  allProducts = Array.isArray(data) ? data : [];
-
-  setStatus(
-   allProducts.length
-    ? "Database connected successfully. " + allProducts.length + " product(s) loaded."
-    : "Database connected, but the Product table is empty.",
-   "success"
-  );
-
+  allProducts=Array.isArray(data)?data:[];
+  setStatus(allProducts.length?"Database connected successfully. "+allProducts.length+" product(s) loaded.":"Database connected, but the Product table is empty.","success");
   renderProducts();
-
- } catch(error) {
+ }catch(error){
   console.error("LUxy database error:",error);
-  setStatus("DATABASE ERROR: " + (error.message || "Unable to load products."),"error");
-  $("products").replaceChildren(element(
-   "div","empty","Products could not be loaded. Check the database access policy."
-  ));
+  setStatus("DATABASE ERROR: "+(error.message||"Unable to load products."),"error");
+  $("products").replaceChildren(element("div","empty","Products could not be loaded. Check the database access policy."));
  }
 }
 
-/* Filters */
-document.querySelectorAll("[data-filter]").forEach(button => {
- button.addEventListener("click",() => selectCategory(button.dataset.filter));
-});
-
-document.querySelectorAll(".category[data-category]").forEach(button => {
- button.addEventListener("click",() => {
-  selectCategory(button.dataset.category);
-  $("collection").scrollIntoView({behavior:"smooth"});
- });
-});
-
-document.querySelectorAll("[data-footer-category]").forEach(link => {
- link.addEventListener("click",() => {
-  selectCategory(link.dataset.footerCategory);
- });
-});
-
-$("searchInput").addEventListener("input",renderProducts);
-
-/* Shopping bag */
-function addToCart(p) {
- const existing = cart.find(item => item.id === p.id);
- const stock = Number(p.stock ?? 0);
-
- if(existing) {
-  if(existing.quantity >= stock) {
-   alert("Available stock limit reached.");
-   return;
-  }
+function addToCart(p){
+ const existing=cart.find(item=>item.id===p.id);
+ const stock=Number(p.stock??0);
+ if(existing){
+  if(existing.quantity>=stock){alert("Available stock limit reached.");return;}
   existing.quantity++;
- } else {
-  cart.push({
-   id:p.id,
-   name:p.product_name,
-   price:Number(p.price),
-   quantity:1,
-   stock:stock
-  });
+ }else{
+  cart.push({id:p.id,name:p.product_name,price:Number(p.price),quantity:1,stock});
  }
  renderCart();
 }
 
-function changeQuantity(id,change) {
- const item = cart.find(p => p.id === id);
- if(!item) return;
-
- const next = item.quantity + change;
- if(next <= 0) {
-  cart = cart.filter(p => p.id !== id);
- } else if(next <= item.stock) {
-  item.quantity = next;
- } else {
-  alert("Available stock limit reached.");
- }
+function changeQuantity(id,change){
+ const item=cart.find(p=>p.id===id);
+ if(!item)return;
+ const next=item.quantity+change;
+ if(next<=0)cart=cart.filter(p=>p.id!==id);
+ else if(next<=item.stock)item.quantity=next;
+ else alert("Available stock limit reached.");
  renderCart();
 }
 
-function renderCart() {
- const totalQuantity = cart.reduce((sum,p) => sum + p.quantity,0);
- const totalPrice = cart.reduce((sum,p) => sum + p.price*p.quantity,0);
+function getTotal(){
+ return cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
+}
 
- $("cartCount").textContent = totalQuantity;
- $("cartTotal").textContent = price(totalPrice);
+function renderCart(){
+ const totalQuantity=cart.reduce((sum,p)=>sum+p.quantity,0);
+ $("cartCount").textContent=totalQuantity;
+ $("cartTotal").textContent=price(getTotal());
  $("cartItems").replaceChildren();
-
- if(!cart.length) {
-  $("cartItems").textContent = "Your bag is empty.";
+ if(!cart.length){
+  $("cartItems").textContent="Your bag is empty.";
   return;
  }
-
- cart.forEach(item => {
-  const row = element("div","cart-row");
-  const name = element("span","",item.name + " — " + price(item.price));
-  const controls = element("span");
-  const minus = element("button","","−");
-  const qty = element("span","",String(item.quantity));
-  const plus = element("button","","+");
-
-  minus.addEventListener("click",() => changeQuantity(item.id,-1));
-  plus.addEventListener("click",() => changeQuantity(item.id,1));
-
+ cart.forEach(item=>{
+  const row=element("div","cart-row");
+  const name=element("span","",item.name+" — "+price(item.price));
+  const controls=element("span");
+  const minus=element("button","","−");
+  const qty=element("span","",String(item.quantity));
+  const plus=element("button","","+");
+  minus.addEventListener("click",()=>changeQuantity(item.id,-1));
+  plus.addEventListener("click",()=>changeQuantity(item.id,1));
   controls.append(minus,qty,plus);
   row.append(name,controls);
   $("cartItems").appendChild(row);
  });
 }
 
-$("openCart").addEventListener("click",() => $("cartPanel").classList.add("open"));
-$("closeCart").addEventListener("click",() => $("cartPanel").classList.remove("open"));
+function renderCheckoutSummary(){
+ $("checkoutItems").replaceChildren();
+ cart.forEach(item=>{
+  const row=element("div","checkout-summary-row");
+  row.append(
+   element("span","",item.name+" × "+item.quantity),
+   element("strong","",price(item.price*item.quantity))
+  );
+  $("checkoutItems").appendChild(row);
+ });
+ $("checkoutTotal").textContent=price(getTotal());
+}
+
+function showCheckout(){
+ if(!cart.length){alert("Your bag is empty. Add a product first.");return;}
+ $("cartPanel").classList.remove("open");
+ $("storeContent").style.display="none";
+ $("checkoutPage").classList.add("show");
+ renderCheckoutSummary();
+ window.scrollTo({top:0,beha
+ 
+
+ vior:"smooth"});
+}
+
+function showStore(){
+ $("checkoutPage").classList.remove("show");
+ $("storeContent").style.display="block";
+}
+
+document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>selectCategory(button.dataset.filter)));
+
+document.querySelectorAll(".category[data-category]").forEach(button=>button.addEventListener("click",()=>{
+ selectCategory(button.dataset.category);
+ $("collection").scrollIntoView({behavior:"smooth"});
+}));
+
+document.querySelectorAll("[data-footer-category]").forEach(link=>link.addEventListener("click",()=>selectCategory(link.dataset.footerCategory)));
+
+$("searchInput").addEventListener("input",renderProducts);
+
+$("openCart").addEventListener("click",()=>$("cartPanel").classList.add("open"));
+$("closeCart").addEventListener("click",()=>$("cartPanel").classList.remove("open"));
+$("goCheckout").addEventListener("click",showCheckout);
+
+$("backToBag").addEventListener("click",()=>{
+ $("checkoutPage").classList.remove("show");
+ $("storeContent").style.display="block";
+ $("cartPanel").classList.add("open");
+});
+
+$("checkoutForm").addEventListener("submit",event=>{
+ event.preventDefault();
+
+ if(!cart.length){
+  $("checkoutMessage").textContent="Your bag is empty. Please add products first.";
+  return;
+ }
+
+ if(!$("checkoutForm").reportValidity())return;
+
+ $("checkoutMessage").textContent="Delivery details captured on this page. Order placement and database saving will be connected in the next step.";
+});
 
 loadProducts();
+renderCart();
 </script>
 </body>
 </html>
-
